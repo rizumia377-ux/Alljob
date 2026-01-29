@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Job Opportunities - Glow Edition</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533a7d 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 1; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.5; }
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+                         0 0 20px rgba(255, 255, 255, 0.6),
+                         0 0 30px rgba(255, 255, 255, 0.4),
+                         0 0 40px rgba(64, 224, 255, 0.8),
+                         0 0 70px rgba(64, 224, 255, 0.6),
+                         0 0 80px rgba(64, 224, 255, 0.4);
+        }
+
+        .neon-border {
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff, #00ffff);
+            border-radius: 22px;
+            z-index: -1;
+            animation: borderGlow 3s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px 0 rgba(64, 224, 255, 0.3),
+                        0 0 30px 0 rgba(255, 0, 255, 0.2);
+        }
+
+        .floating-element {
+            animation: floatUpDown 4s ease-in-out infinite;
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            from {
+                box-shadow: 0 0 20px rgba(64, 224, 255, 0.5);
+            }
+            to {
+                box-shadow: 0 0 40px rgba(64, 224, 255, 0.8),
+                           0 0 60px rgba(255, 0, 255, 0.3);
+            }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ff00ff, #00ffff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientMove 3s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .neon-button {
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .neon-button:hover::before {
+            left: 100%;
+        }
+
+        .neon-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.6),
+                        0 0 50px rgba(0, 255, 255, 0.4);
+        }
+
+        .counter-display {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #00ffff;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+        }
+
+        .star-rating {
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+
+        .live-indicator {
+            position: relative;
+            display: inline-block;
+            padding: 5px 10px;
+            background: rgba(0, 255, 0, 0.2);
+            border-radius: 20px;
+            color: #00ff00;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .live-indicator::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: livePulse 1s infinite;
+        }
+
+        @keyframes livePulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 0, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(0, 255, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 255, 0, 0); }
+        }
+
+        .job-category {
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.1), rgba(0, 255, 255, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.5s;
+        }
+
+        .job-category:hover::before {
+            left: 100%;
+        }
+
+        .job-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 0, 255, 0.3);
+        }
+
+        .orbit-animation {
+            animation: orbit 20s linear infinite;
+        }
+
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+        }
+
+        .wave-animation {
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff, #00ffff);
+            background-size: 400% 400%;
+            animation: waveMove 4s ease-in-out infinite;
+        }
+
+        @keyframes waveMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 0.15em solid #00ffff;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: 0.15em;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #00ffff; }
+        }
+
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.1;
+        }
+
+        .matrix-char {
+            position: absolute;
+            color: #00ff00;
+            font-family: 'Orbitron', monospace;
+            font-size: 14px;
+            animation: matrixFall 10s linear infinite;
+        }
+
+        @keyframes matrixFall {
+            0% { transform: translateY(-100vh); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        .hologram-effect {
+            position: relative;
+            color: #00ffff;
+        }
+
+        .hologram-effect::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: #ff00ff;
+            transform: translate(2px, 2px);
+            opacity: 0.8;
+            animation: hologramFlicker 0.1s infinite;
+        }
+
+        @keyframes hologramFlicker {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.4; }
+        }
+
+        .energy-beam {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            animation: energyBeam 3s ease-in-out infinite;
+        }
+
+        @keyframes energyBeam {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Matrix Background -->
+    <div class="matrix-bg" id="matrix-bg"></div>
+
+    <!-- Header Section -->
+    <header class="relative z-10 py-8">
+        <div class="container mx-auto px-4">
+            <nav class="glass-card p-6 mb-8">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gradient-to-r from-pink-500 to-cyan-500 rounded-full flex items-center justify-center pulse-glow">
+                            <i class="fas fa-briefcase text-white text-xl"></i>
+                        </div>
+                        <h1 class="text-3xl font-bold glow-text">JobGlow</h1>
+                    </div>
+                    <div class="hidden md:flex space-x-6">
+                        <a href="#jobs" class="text-white hover:text-cyan-400 transition-colors">Jobs</a>
+                        <a href="#about" class="text-white hover:text-cyan-400 transition-colors">About</a>
+                        <a href="#contact" class="text-white hover:text-cyan-400 transition-colors">Contact</a>
+                    </div>
+                    <div class="live-indicator">
+                        <span class="ml-3">LIVE</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative z-10 py-20">
+        <div class="container mx-auto px-4 text-center">
+            <div class="neon-border p-12 mb-12">
+                <h2 class="text-6xl font-bold mb-6 glow-text typewriter">Find Your Dream Job</h2>
+                <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                    Experience the future of job hunting with our premium platform featuring live opportunities, 
+                    trusted reviews, and instant applications.
+                </p>
+                
+                <!-- Live Statistics -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                    <div class="glass-card p-6 floating-element">
+                        <div class="counter-display" id="active-users">2,847</div>
+                        <p class="text-gray-300 mt-2">Active Users</p>
+                    </div>
+                    <div class="glass-card p-6 floating-element" style="animation-delay: 0.5s;">
+                        <div class="counter-display" id="live-jobs">1,234</div>
+                        <p class="text-gray-300 mt-2">Live Jobs</p>
+                    </div>
+                    <div class="glass-card p-6 floating-element" style="animation-delay: 1s;">
+                        <div class="counter-display" id="applications">8,956</div>
+                        <p class="text-gray-300 mt-2">Applications</p>
+                    </div>
+                    <div class="glass-card p-6 floating-element" style="animation-delay: 1.5s;">
+                        <div class="counter-display" id="success-rate">94%</div>
+                        <p class="text-gray-300 mt-2">Success Rate</p>
+                    </div>
+                </div>
+                
+                <button class="neon-button text-lg px-8 py-4">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Start Your Journey
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Categories Section -->
+    <section id="jobs" class="relative z-10 py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl font-bold text-center mb-16 gradient-text">Premium Job Categories</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Expert Jobs -->
+                <div class="job-category">
+                    <div class="energy-beam"></div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center pulse-glow mr-4">
+                            <i class="fas fa-user-tie text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">DoorDash </h3>
+                            <div class="live-indicator">
+                                <span class="ml-3">847 LIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">Premium professional opportunities for skilled experts and specialists. High-paying positions with leading companies.</p>
+                    <div class="mb-6">
+                        <div class="flex items-center mb-2">
+                            <div class="star-rating mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-white">4.9/5 (2,847 reviews)</span>
+                        </div>
+                        <p class="text-sm text-gray-400">Avg. Salary: $85,000 - $150,000</p>
+                    </div>
+                    <a href="https://www.af9m8trk.com/YX911FRM/LEX12923/?s1=Ahad" target="_blank" class="neon-button w-full text-center inline-block">
+                        <i class="fas fa-arrow-right mr-2"></i>
+                        Apply Now
+                    </a>
+                </div>
+
+                <!-- Remote Jobs -->
+                <div class="job-category">
+                    <div class="energy-beam" style="animation-delay: 1s;"></div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center pulse-glow mr-4">
+                            <i class="fas fa-laptop-house text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Remote Jobs</h3>
+                            <div class="live-indicator">
+                                <span class="ml-3">623 LIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">Work from anywhere with flexible remote positions. Perfect work-life balance with competitive compensation.</p>
+                    <div class="mb-6">
+                        <div class="flex items-center mb-2">
+                            <div class="star-rating mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-white">4.8/5 (1,956 reviews)</span>
+                        </div>
+                        <p class="text-sm text-gray-400">Avg. Salary: $60,000 - $120,000</p>
+                    </div>
+                    <a href="https://www.cahdl3e2t.com/W3DT5CT/351313XZ/" target="_blank" class="neon-button w-full text-center inline-block">
+                        <i class="fas fa-arrow-right mr-2"></i>
+                        Apply Now
+                    </a>
+                </div>
+
+                <!-- Trabajo Jobs -->
+                <div class="job-category">
+                    <div class="energy-beam" style="animation-delay: 2s;"></div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center pulse-glow mr-4">
+                            <i class="fas fa-globe-americas text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Trabajo Jobs</h3>
+                            <div class="live-indicator">
+                                <span class="ml-3">492 LIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">Oportunidades laborales para hispanohablantes. Posiciones bilingües con excelentes beneficios.</p>
+                    <div class="mb-6">
+                        <div class="flex items-center mb-2">
+                            <div class="star-rating mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-white">4.7/5 (1,234 reviews)</span>
+                        </div>
+                        <p class="text-sm text-gray-400">Avg. Salary: $45,000 - $80,000</p>
+                    </div>
+                    <a href="https://www.cahdl3e2t.com/W3DT5CT/351WL4G9/" target="_blank" class="neon-button w-full text-center inline-block">
+                        <i class="fas fa-arrow-right mr-2"></i>
+                        Aplicar Ahora
+                    </a>
+                </div>
+
+                <!-- Housekeeping Jobs -->
+                <div class="job-category">
+                    <div class="energy-beam" style="animation-delay: 3s;"></div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full flex items-center justify-center pulse-glow mr-4">
+                            <i class="fas fa-home text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Housekeeping</h3>
+                            <div class="live-indicator">
+                                <span class="ml-3">356 LIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">Professional housekeeping and cleaning positions. Flexible schedules with competitive hourly rates.</p>
+                    <div class="mb-6">
+                        <div class="flex items-center mb-2">
+                            <div class="star-rating mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-white">4.6/5 (987 reviews)</span>
+                        </div>
+                        <p class="text-sm text-gray-400">Avg. Salary: $15 - $25/hour</p>
+                    </div>
+                    <a href="https://www.cahdl3e2t.com/W3DT5CT/34ZQMRJB/" target="_blank" class="neon-button w-full text-center inline-block">
+                        <i class="fas fa-arrow-right mr-2"></i>
+                        Apply Now
+                    </a>
+                </div>
+
+                <!-- USPS Jobs -->
+                <div class="job-category">
+                    <div class="energy-beam" style="animation-delay: 4s;"></div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-pink-500 rounded-full flex items-center justify-center pulse-glow mr-4">
+                            <i class="fas fa-mail-bulk text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">USPS Jobs</h3>
+                            <div class="live-indicator">
+                                <span class="ml-3">289 LIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">United States Postal Service career opportunities. Government benefits with job security and growth potential.</p>
+                    <div class="mb-6">
+                        <div class="flex items-center mb-2">
+                            <div class="star-rating mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-white">4.5/5 (756 reviews)</span>
+                        </div>
+                        <p class="text-sm text-gray-400">Avg. Salary: $40,000 - $75,000</p>
+                    </div>
+                    <a href="https://usinstitute.netlify.app/" target="_blank" class="neon-button w-full text-center inline-block">
+                        <i class="fas fa-arrow-right mr-2"></i>
+                        Apply Now
+                    </a>
+                </div>
+
+                <!-- Empleo Jobs -->
+                <div class="job-category">
+                    <div class="energy-beam" style="animation-delay: 5s;"></div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full flex items-center justify-center pulse-glow mr-4">
+                            <i class="fas fa-handshake text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Empleo</h3>
+                            <div class="live-indicator">
+                                <span class="ml-3">412 LIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">Diverse employment opportunities across all industries. Entry-level to executive positions available.</p>
+                    <div class="mb-6">
+                        <div class="flex items-center mb-2">
+                            <div class="star-rating mr-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-white">4.8/5 (1,456 reviews)</span>
+                        </div>
+                        <p class="text-sm text-gray-400">Avg. Salary: $35,000 - $95,000</p>
+                    </div>
+                    <a href="https://www.cahdl3e2t.com/W3DT5CT/351QFG8G/" target="_blank" class="neon-button w-full text-center inline-block">
+                        <i class="fas fa-arrow-right mr-2"></i>
+                        Apply Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted Reviews Section -->
+    <section class="relative z-10 py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl font-bold text-center mb-16 gradient-text">Trusted by Thousands</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 floating-element">
+                    <div class="star-rating text-2xl mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-4">"Found my dream job in just 2 days! The platform is incredibly user-friendly and the live application feature is amazing."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-r from-pink-500 to-cyan-500 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold">Sarah Johnson</p>
+                            <p class="text-gray-400 text-sm">Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-8 floating-element" style="animation-delay: 0.5s;">
+                    <div class="star-rating text-2xl mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-4">"The remote job section is fantastic! I'm now working from home with a 40% salary increase. Highly recommended!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold">Michael Chen</p>
+                            <p class="text-gray-400 text-sm">Marketing Manager</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-8 floating-element" style="animation-delay: 1s;">
+                    <div class="star-rating text-2xl mb-4">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-4">"Professional platform with real opportunities. The glow design is not just beautiful, it's functional too!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <p class="text-white font-semibold">Emily Rodriguez</p>
+                            <p class="text-gray-400 text-sm">Data Analyst</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Application Section -->
+    <section class="relative z-10 py-20">
+        <div class="container mx-auto px-4">
+            <div class="neon-border p-12 text-center">
+                <h2 class="text-5xl font-bold mb-8 hologram-effect" data-text="Apply in Real-Time">Apply in Real-Time</h2>
+                <p class="text-xl text-gray-300 mb-12 max-w-3xl mx-auto">
+                    Experience instant applications with our live processing system. Get real-time feedback and connect with employers immediately.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="glass-card p-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center pulse-glow mx-auto mb-4">
+                            <i class="fas fa-bolt text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Instant Processing</h3>
+                        <p class="text-gray-300">Applications processed within seconds</p>
+                    </div>
+                    
+                    <div class="glass-card p-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center pulse-glow mx-auto mb-4">
+                            <i class="fas fa-eye text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Live Tracking</h3>
+                        <p class="text-gray-300">Monitor your application status in real-time</p>
+                    </div>
+                    
+                    <div class="glass-card p-6">
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center pulse-glow mx-auto mb-4">
+                            <i class="fas fa-handshake text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Direct Connect</h3>
+                        <p class="text-gray-300">Chat with employers instantly</p>
+                    </div>
+                </div>
+                
+                <button class="neon-button text-xl px-12 py-6">
+                    <i class="fas fa-paper-plane mr-2"></i>
+                    Start Live Application
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 py-12 mt-20">
+        <div class="container mx-auto px-4">
+            <div class="glass-card p-8 text-center">
+                <div class="flex items-center justify-center mb-6">
+                    <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-cyan-500 rounded-full flex items-center justify-center pulse-glow mr-4">
+                        <i class="fas fa-briefcase text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold glow-text">JobGlow</h3>
+                </div>
+                <p class="text-gray-300 mb-6">Your gateway to premium job opportunities with cutting-edge technology.</p>
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                        <i class="fab fa-facebook-f text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                        <i class="fab fa-twitter text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                        <i class="fab fa-linkedin-in text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                </div>
+                <p class="text-gray-500 text-sm">© 2024 JobGlow. All rights reserved. Experience the future of job hunting.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Particle System
+        function createParticles() {
+            const particleContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particleContainer.appendChild(particle);
+            }
+        }
+
+        // Matrix Background
+        function createMatrixRain() {
+            const matrixContainer = document.getElementById('matrix-bg');
+            const characters = '01';
+            const columnCount = Math.floor(window.innerWidth / 20);
+            
+            for (let i = 0; i < columnCount; i++) {
+                setTimeout(() => {
+                    const char = document.createElement('div');
+                    char.className = 'matrix-char';
+                    char.textContent = characters[Math.floor(Math.random() * characters.length)];
+                    char.style.left = (i * 20) + 'px';
+                    char.style.animationDelay = Math.random() * 2 + 's';
+                    char.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                    matrixContainer.appendChild(char);
+                    
+                    setTimeout(() => {
+                        char.remove();
+                    }, 10000);
+                }, i * 100);
+            }
+        }
+
+        // Counter Animation
+        function animateCounters() {
+            const counters = [
+                { element: document.getElementById('active-users'), target: 2847, current: 0 },
+                { element: document.getElementById('live-jobs'), target: 1234, current: 0 },
+                { element: document.getElementById('applications'), target: 8956, current: 0 },
+                { element: document.getElementById('success-rate'), target: 94, current: 0, suffix: '%' }
+            ];
+            
+            counters.forEach(counter => {
+                const increment = counter.target / 100;
+                const timer = setInterval(() => {
+                    counter.current += increment;
+                    if (counter.current >= counter.target) {
+                        counter.current = counter.target;
+                        clearInterval(timer);
+                    }
+                    counter.element.textContent = Math.floor(counter.current) + (counter.suffix || '');
+                }, 30);
+            });
+        }
+
+        // Live Counter Updates
+        function updateLiveCounters() {
+            const counters = ['active-users', 'live-jobs', 'applications'];
+            counters.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    const current = parseInt(element.textContent);
+                    const change = Math.floor(Math.random() * 10) - 5;
+                    element.textContent = current + change;
+                }
+            });
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            createMatrixRain();
+            animateCounters();
+            
+            // Update counters every 10 seconds
+            setInterval(updateLiveCounters, 10000);
+            
+            // Recreate matrix rain every 15 seconds
+            setInterval(createMatrixRain, 15000);
+        });
+
+        // Parallax Effect
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.floating-element');
+            
+            parallaxElements.forEach(element => {
+                const speed = 0.5;
+                const translateY = scrolled * speed;
+                element.style.transform = `translateY(${translateY}px)`;
+            });
+        });
+
+        // Dynamic Background Color Change
+        function changeBackgroundColor() {
+            const colors = [
+                'linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #533a7d 100%)',
+                'linear-gradient(135deg, #0a0a0a 0%, #2e1a1a 25%, #3e2116 50%, #60340f 75%, #7d533a 100%)',
+                'linear-gradient(135deg, #0a0a0a 0%, #1a2e1a 25%, #163e21 50%, #0f6034 75%, #3a7d53 100%)'
+            ];
+            
+            let currentIndex = 0;
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % colors.length;
+                document.body.style.background = colors[currentIndex];
+            }, 30000);
+        }
+
+        // Start background color animation
+        changeBackgroundColor();
+    </script>
+</body>
+</html>
